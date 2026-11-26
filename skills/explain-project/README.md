@@ -17,6 +17,10 @@ Copy this entire `explain-project` directory, including `references/`, into a su
 
 Then select `explain-project` using your agent's skill picker or ask for it by name. Agents without native skill discovery can be given [SKILL.md](SKILL.md) as an instruction file and [the optional reference](references/guidance-and-scenarios.md) when needed. They still need access to the relevant project files. Packaging follows the [Agent Skills specification](https://agentskills.io/specification); runtime behavior depends on the host and its permissions. This package contains only Markdown and has no runtime dependencies.
 
+## Field checks
+
+See the [real-repository evaluation](../../tests/explain-project/README.md) for pinned cJSON and Flask examples, executable behavior probes, and what has not yet been tested in native clients.
+
 ## Try it
 
 > Use explain-project. Give me the maintenance view for changing retry behavior in the active configuration. Show callers, invariants, and regression tests. Separate tests that exist from tests that passed. Do not change any files.
