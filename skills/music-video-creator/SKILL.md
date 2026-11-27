@@ -13,3 +13,11 @@ Read the lyrics and listen to representative passages to select motifs. Look up 
 For a batch, keep each recording and version in a unique output directory. Check duration, audio presence, subtitles and frames from different sections. Track failures per recording and retry only incomplete outputs. For public release, match the distribution terms to the exact recording, words, composition and visual sources.
 
 Run `python scripts/batch.py manifest.csv exports` for a collection. The UTF-8 CSV headers are audio,title,artist,style. Relative audio paths resolve beside the manifest. Set a fresh destination when comparing renderer revisions.
+
+### JIZURA lyric films
+
+Use the verified recording's timed lyrics, preferring syllable data when available. Group syllables into sung phrases at their actual onset. Preserve instrumental passages and the final held syllable. For LRC input, run `python scripts/lyric_plan.py song.lrc export --title TITLE --artist ARTIST --duration SECONDS`. Inspect the resulting 编排.json. Its font, layouts, entrances, exits, phrase boundaries and repeated-line accents are editable. Review keyword-based choices against the meaning of the verse.
+
+Build the official JIZURA 0.13.0 engine with `python dev/build_test.py sample --all-packs` inside its checkout. Set JIZURA_ROOT, CHROMIUM_BIN and PLAYWRIGHT_CORE to the checkout, a Chromium executable and the playwright-core package path. Run `node scripts/jizura.cjs export` on a Mac with FFmpeg and VideoToolbox. It writes a full-length silent visual, the editable JIZURA project, and frame progress. Import that visual and the exact source recording into Concat on separate tracks starting at zero. Export H.264/AAC, compare both stream durations against the recording, then inspect opening, verse, chorus and outro. Keep render validation separate from submission receipts.
+
+With CONCAT_BIN set to the native Concat executable, `python scripts/finish_concat.py export song.flac` creates the two-track editable timeline and verifies the exported stream lengths. Keep the export directory and its linked media together.
