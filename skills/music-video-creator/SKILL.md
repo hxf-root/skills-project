@@ -23,3 +23,5 @@ Build the official JIZURA 0.13.0 engine with `python dev/build_test.py sample --
 With CONCAT_BIN set to the native Concat executable, `python scripts/finish_concat.py export song.flac` creates the two-track editable timeline and verifies the exported stream lengths. Keep the export directory and its linked media together.
 
 The batch profile uses JIZURA's animation-on-twos timing, renders 12 distinct drawings per second and encodes a 24 fps video. This saves rendering time while preserving the underlying 12 Hz lyric animation. For a design using one drawing per output frame, change the render cadence and encoder input rate together.
+
+For text-only covers, run `python scripts/type_cover.py TITLE ARTIST cover.jpg`. The 1600 × 1000 card keeps the song name, the supplied version, and credited singers within the central crop. Check both long titles and collaborations at 320 pixels wide. For a recording without a reliable matched lyric file, use `python scripts/music_scope.py AUDIO export TITLE ARTIST` when an instrumental visualizer is wanted. It creates a frequency display and stereo waveform from that recording for the same Concat finishing step.
