@@ -25,15 +25,15 @@ async function main() {
     fs.writeFileSync(path.join(out,'字幕.jizura.json'),JSON.stringify(project));
     const {spawn}=require('node:child_process');
     const target=path.join(out,'画面.partial.mp4');
-    const ff=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','24','-i','-','-c:v','h264_videotoolbox','-b:v','5000k','-pix_fmt','yuv420p',target],{stdio:['pipe','ignore','inherit']});
+    const ff=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','12','-i','-','-c:v','h264_videotoolbox','-b:v','5000k','-pix_fmt','yuv420p','-r','24',target],{stdio:['pipe','ignore','inherit']});
     const exit=new Promise(resolve=>ff.on('close',resolve));
-    const total=Math.round(spec.duration*24);
+    const total=Math.ceil(spec.duration*12);
     try {
       for(let i=0;i<total;i++){
         const jpg=await page.evaluate(i=>{
           const s=window.production;
           if(!s.r){s.r=new J.Renderer();s.canvas=document.createElement('canvas');s.canvas.width=1920;s.canvas.height=1080;s.ctx=s.canvas.getContext('2d');}
-          s.r.frame(s.ctx,s.plan,i/24,{scale:1});
+          s.r.frame(s.ctx,s.plan,i/12,{scale:1});
           return s.canvas.toDataURL('image/jpeg',.93).split(',')[1];
         },i);
         if(!ff.stdin.write(Buffer.from(jpg,'base64')))await new Promise(r=>ff.stdin.once('drain',r));
