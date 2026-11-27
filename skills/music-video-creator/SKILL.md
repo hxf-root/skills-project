@@ -1,8 +1,10 @@
 ---
 name: music-video-creator
-description: Build full-song illustrated lyric videos from local recordings and synchronized LRC files. Plan song-specific scenes, render an auditable timeline and verify exports before publishing.
+description: Build editable Concat kinetic typography videos and illustrated lyric videos from local recordings and synchronized LRC files. Plan song-specific scenes, render an auditable timeline and verify exports before publishing.
 ---
 # Music Video Creator
+
+For lyric-led editing, set CONCAT_BIN to the installed Concat executable (tested with 0.2.12). Run `python scripts/type_video.py AUDIO NEW_DIRECTORY TITLE ARTIST --start SECONDS --length SECONDS` with a matching UTF-8 LRC. Choose a sample that includes vocals. Omit both time options for the full song. Concat creates editable text clips, position and opacity keys, and exports an H.264/AAC video. Phrase entries within a line are editorial estimates. For accurate syllable timing, refine keys against the vocal. For songs with long intros or interludes, design a title sequence and check these passages before publishing. Reusing an existing project directory is unsupported.
 
 Use Python 3.10+, Pillow, ffprobe and an FFmpeg build with libass. Set FFMPEG to that executable. Choose FONT and FONT_NAME for the language used. Run `python scripts/create.py AUDIO OUTPUT_DIRECTORY --title TITLE --artist ARTIST --style mountain`. Other visual settings are city and stage. Supply an optional --art image for a researched scene. Record its source and reuse terms in the project. Start with a short --preview 20 in a separate directory; check the cover, transitions, subtitle spacing, and vocal sync before full export.
 
