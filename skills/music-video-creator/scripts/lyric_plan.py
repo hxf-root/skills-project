@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-def build(folder, title, artist, duration, marks, seed):
+def build(folder, title, artist, duration, marks, seed, vocal_languages=None):
  def save(p, data):
   p.write_text(json.dumps(data, ensure_ascii=False, indent=2))
  corpus=' '.join(w for _,w in marks)
@@ -31,6 +31,9 @@ def build(folder, title, artist, duration, marks, seed):
   lay='vcols' if style=='paper' and len(w)<8 and i%3==0 else ('center' if len(w)<=4 or seen[w]>1 else 'condensed')
   ov[i]=dict(single=len(w)<=10,layout=lay,enter='type' if isquiet else ('assemble' if motion else 'wipe'),exit='drift' if isquiet else 'wipe')
  spec=dict(duration=duration,times=times,lyrics_status='同步歌词' if marks else ('伴奏' if '伴奏' in title else '无可靠歌词，音乐可视化'),project=dict(title=title,artist=artist,lyrics='\n'.join(lines),style=style,fonts={'display':font},seed=seed,lang='zh-Hans',fps=24,res=1080,extra=True,overrides=ov))
+ if vocal_languages:
+  spec['vocal_languages'] = vocal_languages
+  spec['project']['lang'] = vocal_languages[0]
  save(folder/'编排.json',spec)
  return spec
 
@@ -42,10 +45,12 @@ if __name__=='__main__':
  parser.add_argument('--artist',required=True)
  parser.add_argument('--duration',type=float,required=True)
  parser.add_argument('--seed',type=int,default=1128)
+ parser.add_argument('--vocal-language', action='append',
+                     help='Sung language code, e.g. ja. Repeat for multilingual vocals.')
  args=parser.parse_args()
  marks=[]
  for minute,second,words in re.findall(r'^\[(\d+):(\d+(?:\.\d+)?)\](.+)$',args.lrc.read_text(encoding='utf-8-sig'),re.M):
   marks.append((int(minute)*60+float(second),words.strip()))
  if not marks:raise SystemExit('Expected synchronized lyrics')
  args.folder.mkdir(parents=True,exist_ok=True)
- build(args.folder,args.title,args.artist,args.duration,marks,args.seed)
+ build(args.folder,args.title,args.artist,args.duration,marks,args.seed,args.vocal_language)
