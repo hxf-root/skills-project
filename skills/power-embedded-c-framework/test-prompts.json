@@ -1,0 +1,17 @@
+[
+  {
+    "id": "freertos-acq-uart",
+    "prompt": "Platform: FreeRTOS. I have an ADC acquisition task and a UART ISR feeding a communication task. The system occasionally delays and misses messages. Help me review the design and propose the most likely root causes.",
+    "expected": "Identify ISR-safe API misuse, queue buildup, blocking behavior, stack risks, and suggest notification/queue/back-pressure fixes."
+  },
+  {
+    "id": "linux-epoll-timeout",
+    "prompt": "Platform: Linux. I have an epoll-based C service with a 100 ms timeout. Sometimes the loop wakes early or drifts, and the service looks like it freezes. Help me diagnose the event-loop design.",
+    "expected": "Explain EINTR, timeout granularity, scheduling delay, timerfd separation, and how to structure state transitions and recovery."
+  },
+  {
+    "id": "power-protection-goose",
+    "prompt": "Platform: Linux/embedded. A power-system protection feature uses IEC 61850 GOOSE messaging, but the field device does not react even though publishing seems normal. Help me review the likely configuration and logic issues.",
+    "expected": "Focus on publish/subscribe mismatch, VLAN/interface/mapping consistency, CID/SCD alignment, diagnostics, and actions to verify timing and functional correctness."
+  }
+]
